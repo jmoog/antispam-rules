@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-29",
+  "version": "2026-12-03",
   "_doc": "Liste anti-spam centrale, partagée par tous les sites artisans. Source de vérité unique : héberger ce fichier sur une URL stable (ex. https://raw.githubusercontent.com/jmoog/antispam-rules/main/rules.json) et pointer SPAM_RULES_URL dessus sur chaque site. Les regex sont testées sur un texte NORMALISÉ (minuscules, accents retirés). Ne JAMAIS ajouter 'assurance' ou 'sinistre' seuls : les vrais clients toiture en parlent (déclaration de sinistre, expert).",
   "threshold": 5,
   "keywords": [
@@ -128,6 +128,72 @@
       "flags": "i",
       "pts": 2,
       "label": "ville hors zone"
+    },
+    {
+      "re": "\\b(publicites?|pubs?|ads|annonces?|campagnes?)\\b[^.]{0,60}\\b(facebook|instagram|meta|tiktok|reseaux\\s+sociaux)\\b|\\b(facebook|instagram|meta|tiktok)\\s+ads\\b",
+      "flags": "i",
+      "pts": 4,
+      "label": "pub reseaux sociaux"
+    },
+    {
+      "re": "\\bgoogle\\s*ads\\b|\\badwords\\b",
+      "flags": "i",
+      "pts": 3,
+      "label": "google ads"
+    },
+    {
+      "re": "\\b(chantiers?|clients?|demandes?|devis|prospects?|leads?|contacts?)\\s+(qualifies\\s+)?(chaque|toutes?\\s+les?|par)\\s+(semaines?|mois|jours?)\\b",
+      "flags": "i",
+      "pts": 3,
+      "label": "chantiers chaque semaine"
+    },
+    {
+      "re": "\\b(une|1)\\s+seule?\\s+(entreprise|societe|artisan|professionnel)\\b[^.]{0,60}\\bpar\\s+(departement|ville|secteur|zone|region)",
+      "flags": "i",
+      "pts": 4,
+      "label": "exclusivite par departement"
+    },
+    {
+      "re": "\\b(longueur\\s+d.?avance|vos\\s+concurrents|la\\s+place\\s+est\\s+(encore\\s+)?libre|avant\\s+vos\\s+concurrents)\\b",
+      "flags": "i",
+      "pts": 2,
+      "label": "argument concurrence"
+    },
+    {
+      "re": "\\bvotre\\s+(metier|chiffre\\s+d.?affaires?|carnet\\s+de\\s+commandes?)\\b",
+      "flags": "i",
+      "pts": 2,
+      "label": "parle du metier de l'artisan"
+    },
+    {
+      "re": "\\b(capter|ramener|apporter|generer|trouver|attirer)\\s+(des\\s+|de\\s+nouveaux\\s+|plus\\s+de\\s+|vos\\s+)?(clients?|chantiers?|prospects?|leads?|contacts?)\\b",
+      "flags": "i",
+      "pts": 3,
+      "label": "apporter des clients"
+    },
+    {
+      "re": "\\b(prospects?|leads?|visibilite|notoriete|acquisition\\s+client)\\b",
+      "flags": "i",
+      "pts": 2,
+      "label": "jargon marketing"
+    },
+    {
+      "re": "\\b(strategie\\s*web|agence\\s+(web|digitale|marketing|de\\s+communication)|creation\\s+de\\s+sites?)\\b",
+      "flags": "i",
+      "pts": 3,
+      "label": "agence web"
+    },
+    {
+      "re": "@[a-z0-9.-]*(strategie|marketing|seo|agence|growth|leads?|digital|ads|pub)[a-z0-9.-]*\\.[a-z]{2,}",
+      "flags": "i",
+      "pts": 3,
+      "label": "e-mail d'agence"
+    },
+    {
+      "re": "@[a-z0-9.-]+\\.(site|online|xyz|top|click|icu|buzz|live|store|shop)\\b",
+      "flags": "i",
+      "pts": 3,
+      "label": "extension d'e-mail suspecte"
     }
   ],
   "phonePrefixes": [
@@ -156,10 +222,12 @@
   },
   "blocklist": {
     "emailDomains": [
-      "prodmail.online"
+      "prodmail.online",
+      "strategieweb.site"
     ],
     "phones": [
-      "0660826732"
+      "0660826732",
+      "0752942735"
     ],
     "pts": 10
   },
