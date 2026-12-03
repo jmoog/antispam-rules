@@ -23,3 +23,11 @@ SPAM_RULES_URL=https://raw.githubusercontent.com/jmoog/antispam-rules/main/rules
 ⚠️ Le dépôt doit être **public** pour que `raw.githubusercontent.com` soit accessible
 sans authentification. Il ne contient aucune donnée sensible (de simples mots-clés).
 Penser à incrémenter `version` à chaque modification (visible dans les logs).
+
+## WordPress
+
+`wordpress/localplace-anti-demarchage.php` : mu-plugin installé sur les sites WordPress
+(`wp-content/mu-plugins/`). Règles intégrées + lecture de `rules.json` (cache 1 h).
+Le démarcheur voit une fausse confirmation (Fluent Forms, Oxygen / Breakdance,
+formulaires maison admin-post) : rien n'est envoyé ni enregistré.
+Journal : Outils > Anti-démarchage.
